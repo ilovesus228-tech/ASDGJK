@@ -558,6 +558,33 @@
   :root[data-theme="light"] .mobile-glass .nav button[aria-current="true"] { background:rgba(32,35,32,.095); }
 
 </style>
+<style>
+/* Three independent tags on the same rail; a second rail on small screens. */
+.hanger-stage {container-type:inline-size}
+.hanger-stage .hanger-rig {--card-w:clamp(128px,29cqw,248px);--card-h:calc(var(--card-w)*1.36);--rack-y:0px}
+#hanger-stage .hanger-rig .hanger-hook {left:calc(var(--rack-anchor) - 7.5px);top:calc(24px + var(--rack-y))}
+#hanger-stage:not(.physics-ready) .hanger-rig .hanger-card {left:var(--rack-anchor);top:calc(31px + var(--rope-length) - 19px + var(--rack-y));transform:translateX(-50%)}
+#hanger-stage:not(.physics-ready) .hanger-rig .hanger-strap {left:calc(var(--rack-anchor) - 5px);top:calc(31px + var(--rack-y));height:var(--rope-length)}
+.hanger-rail-mobile {display:none}
+.station-card {background:#151a12;color:#f2f4e9}
+.station-card .hanger-card-top {color:#b4bdac}
+.station-brand {color:#f2f4e9}
+.station-brand strong {font-size:clamp(20px,2.7vw,34px);display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:-.06em}
+.station-brand strong span {color:#d2ff43}
+.station-card .hanger-description,.station-card .hanger-bottom {border-color:#454d3e}
+.station-card .hanger-description p {color:#c3ccba}
+.station-card .hanger-bottom {color:#d2ff43}
+@media(max-width:850px) and (min-width:601px){
+ .hanger-stage .hanger-rig {--card-w:clamp(128px,29cqw,220px)}
+}
+@media(max-width:600px){
+ .hanger-stage {--rack-row-offset:345px;height:690px}
+ .hanger-stage .hanger-rig {--card-w:clamp(120px,44cqw,170px);--card-h:max(211px,calc(var(--card-w)*1.36));--rack-anchor:var(--mobile-anchor)!important}
+ .hanger-stage .hanger-rig[data-row="2"] {--rack-y:var(--rack-row-offset)}
+ .hanger-rail-mobile {display:block;top:calc(28px + var(--rack-row-offset))}
+ .station-brand strong {font-size:clamp(19px,6.1vw,27px)}
+}
+</style>
 </head>
 <body>
 <main>
@@ -595,10 +622,10 @@
       <p>Демонстрационные сайты, на которых можно посмотреть мой подход к дизайну и разработке.</p>
     </div>
     <div class="portfolio-rack">
-      <aside class="rack-info reveal"><h3>Мои работы</h3><p>Потяните карточку, чтобы раскачать её. Короткое нажатие откроет сайт.</p><span class="rack-count">2 проекта</span></aside>
-      <div class="hanger-stage" id="hanger-stage" aria-label="Два сайта на подвесных карточках">
+      <aside class="rack-info reveal"><h3>Мои работы</h3><p>Потяните карточку, чтобы раскачать её. Короткое нажатие откроет сайт.</p><span class="rack-count">3 проекта</span></aside>
+      <div class="hanger-stage" id="hanger-stage" aria-label="Три сайта на подвесных карточках">
         <div class="hanger-rail" aria-hidden="true"></div>
-        <div class="hanger-rig" data-anchor=".26">
+        <div class="hanger-rig" data-anchor=".17" data-mobile-anchor=".26" style="--rack-anchor:17%;--mobile-anchor:26%">
           <div class="hanger-hook" aria-hidden="true"></div><div class="hanger-strap strap-a" aria-hidden="true"></div><div class="hanger-strap strap-b" aria-hidden="true"></div>
           <a class="hanger-card medora-card" href="https://ilovesus228-tech.github.io/Example1/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Открыть сайт MEDORA; карточку можно перетаскивать">
             <span class="card-hole" aria-hidden="true"></span>
@@ -608,7 +635,7 @@
             <div class="hanger-bottom"><span>Открыть сайт</span><span aria-hidden="true">↗</span></div>
           </a>
         </div>
-        <div class="hanger-rig" data-anchor=".74">
+        <div class="hanger-rig" data-anchor=".50" data-mobile-anchor=".74" style="--rack-anchor:50%;--mobile-anchor:74%">
           <div class="hanger-hook" aria-hidden="true"></div><div class="hanger-strap strap-a" aria-hidden="true"></div><div class="hanger-strap strap-b" aria-hidden="true"></div>
           <a class="hanger-card detail-card" href="https://ilovesus228-tech.github.io/Example2/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Открыть сайт ЭлитДетейл; карточку можно перетаскивать">
             <span class="card-hole" aria-hidden="true"></span>
@@ -618,6 +645,17 @@
             <div class="hanger-bottom"><span>Открыть сайт</span><span aria-hidden="true">↗</span></div>
           </a>
         </div>
+        <div class="hanger-rig" data-anchor=".83" data-mobile-anchor=".50" data-row="2" style="--rack-anchor:83%;--mobile-anchor:50%">
+          <div class="hanger-hook" aria-hidden="true"></div><div class="hanger-strap strap-a" aria-hidden="true"></div><div class="hanger-strap strap-b" aria-hidden="true"></div>
+          <a class="hanger-card station-card" href="https://ilovesus228-tech.github.io/PC-CLUB/" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Открыть сайт STATION 24; карточку можно перетаскивать">
+            <span class="card-hole" aria-hidden="true"></span>
+            <div class="hanger-card-top"><span>ASDGJK</span><span>Демо-проект</span></div>
+            <div class="hanger-brand station-brand"><strong>STATION<span>24</span></strong><small>Компьютерный клуб</small></div>
+            <div class="hanger-description"><h3>Сайт ПК-клуба</h3><p>Игровые зоны, тарифы и бронирование.</p></div>
+            <div class="hanger-bottom"><span>Открыть сайт</span><span aria-hidden="true">↗</span></div>
+          </a>
+        </div>
+        <div class="hanger-rail hanger-rail-mobile" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -1072,11 +1110,14 @@
     for(const rig of rigs){
       rig.w=rig.card.offsetWidth;rig.h=rig.card.offsetHeight;rig.hole=19;
       const rope=parseFloat(getComputedStyle(stage).getPropertyValue('--rope-length'))||115;
-      rig.ax=stage.clientWidth*rig.ratio;rig.ay=31;
+      const mobile=matchMedia('(max-width:600px)').matches;
+      const ratio=mobile?Number(rig.el.dataset.mobileAnchor||rig.ratio):rig.ratio;
+      const rowOffset=mobile&&rig.el.dataset.row==='2'?(parseFloat(getComputedStyle(stage).getPropertyValue('--rack-row-offset'))||345):0;
+      rig.ax=stage.clientWidth*ratio;rig.ay=31+rowOffset;
       rig.lengths=[rope*.74,rope*.26,rig.h/2-rig.hole];
       rig.points=[particle(rig.ax,rig.ay),particle(rig.ax,rig.ay+rig.lengths[0]),particle(rig.ax,rig.ay+rope),particle(rig.ax,rig.ay+rope+rig.lengths[2])];
       rig.drag=null;rig.down=null;rig.el.classList.remove('is-dragging');
-      rig.hook.style.transform='translate3d('+ (rig.ax-7.5)+'px,24px,0)';
+      rig.hook.style.transform='translate3d('+ (rig.ax-7.5)+'px,'+(rig.ay-7)+'px,0)';
       rig.hook.style.left='0';rig.hook.style.top='0';
       paint(rig);
     }
