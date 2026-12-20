@@ -3,6 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script id="portfolio-auto-update">
+/* Static hosting (GitHub Pages): bypass stale entry cache and watch published HTML. */
+(() => {
+  'use strict';
+  if (!/^https?:$/.test(location.protocol)) return;
+  const key = '_asdg_fresh';
+  const current = new URL(location.href);
+  const fresh = current.searchParams.has(key);
+  const canonical = new URL(current.href);
+  canonical.searchParams.delete(key);
+  const freshURL = () => {
+    const next = new URL(location.href);
+    next.searchParams.set(key, Date.now().toString(36));
+    return next.href;
+  };
+  if (!fresh && navigator.onLine !== false) {
+    // Replace instead of pushing a new history entry; the marker prevents loops.
+    location.replace(freshURL());
+    return;
+  }
+  if (fresh) {
+    try { history.replaceState(history.state, '', canonical.href); } catch (_) {}
+  }
+  let baseline = null;
+  let checking = false;
+  let lastCheck = 0;
+  let pending = false;
+  async function checkForUpdate() {
+    if (checking || pending || document.hidden || navigator.onLine === false) return;
+    if (Date.now() - lastCheck < 5000) return;
+    checking = true;
+    lastCheck = Date.now();
+    try {
+      const url = new URL(canonical.href);
+      url.hash = '';
+      url.searchParams.set(key, Date.now().toString(36));
+      const response = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok) return;
+      const source = await response.text();
+      if (!/<html[\s>]/i.test(source) || !source.includes('portfolio-auto-update')) return;
+      if (baseline === null) { baseline = source; return; }
+      if (source !== baseline) {
+        pending = true;
+        location.replace(freshURL());
+      }
+    } catch (_) {
+      // A transient network error must not disrupt the currently open page.
+    } finally { checking = false; }
+  }
+  window.addEventListener('pageshow', checkForUpdate);
+  window.addEventListener('online', checkForUpdate);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) checkForUpdate();
+  });
+  setInterval(checkForUpdate, 60000);
+})();
+</script>
 <title>ASDGJK — Создание сайтов под ключ</title>
 <meta name="description" content="Разработка индивидуальных сайтов для бизнеса и личных проектов: лендинги, сайты услуг, многостраничные сайты. Обсудить проект в Telegram @asdgjk_1.">
 <style>
